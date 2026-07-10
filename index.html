@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#c0506a;--gold:#c9924a;--deep:#0d0510;--mid:#1c0d1f;--cream:#fdf0e6;--text:#f5ddd0;
+}
+html,body{background:var(--deep);color:var(--text);font-family:'Lato',sans-serif;overflow-x:hidden;scroll-behavior:smooth;}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.petal{position:fixed;pointer-events:none;font-size:16px;opacity:0;animation:petfall var(--dur,8s) var(--del,0s) linear infinite;left:var(--l,50%);top:-30px;color:rgba(192,80,106,0.5);z-index:1;}
+@keyframes petfall{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:0.7}90%{opacity:0.2}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* HERO */
+.hero{position:relative;z-index:2;text-align:center;padding:5rem 1.5rem 3rem;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.hero-tag{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;opacity:0.8;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,9vw,5.5rem);font-weight:700;color:var(--cream);line-height:1.05;margin-bottom:0.5rem;}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:rgba(201,146,74,0.75);margin-bottom:2.5rem;}
+.hero-photo-wrap{margin:2rem auto;width:200px;height:200px;border-radius:50%;border:3px solid var(--rose);box-shadow:0 0 0 6px rgba(192,80,106,0.15),0 0 40px rgba(192,80,106,0.2);overflow:hidden;position:relative;}
+.hero-photo-wrap img{width:100%;height:100%;object-fit:cover;}
+.hero-photo-wrap .photo-placeholder{width:100%;height:100%;background:var(--mid);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;}
+.hero-photo-wrap .photo-placeholder span{font-size:11px;letter-spacing:2px;color:rgba(201,146,74,0.5);text-transform:uppercase;text-align:center;padding:0 12px;}
+.music-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,146,74,0.35);border-radius:999px;padding:12px 28px;background:rgba(201,146,74,0.06);cursor:pointer;font-size:12px;letter-spacing:1.5px;color:var(--gold);transition:all 0.3s;font-family:'Lato',sans-serif;text-transform:uppercase;}
+.music-pill:hover{background:rgba(201,146,74,0.15);border-color:var(--gold)}
+.music-dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.music-dot::after{content:'';width:0;height:0;border:5px solid transparent;border-left:8px solid var(--gold);margin-left:2px;}
+.playing-dot::after{display:none}
+.playing-dot::before{content:'♫';font-size:12px;color:var(--gold);animation:spin 2s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{margin-top:3rem;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,146,74,0.4);animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}} 
+
+/* DIVIDER */
+.dvd{display:flex;align-items:center;gap:14px;padding:0 2rem;margin:0.5rem 0;position:relative;z-index:2;}
+.dvd-l{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(192,80,106,0.3),transparent)}
+.dvd-heart{color:var(--rose);font-size:18px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.section-label{position:relative;z-index:2;text-align:center;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(201,146,74,0.5);margin:2rem 0 1.5rem;}
+
+/* 3D CARDS */
+.cards-wrap{position:relative;z-index:2;padding:0 1rem 1rem;}
+.cards-3d{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;perspective:1200px;}
+.card-3d{width:200px;flex-shrink:0;transform-style:preserve-3d;transition:transform 0.15s ease;cursor:pointer;}
+.card-3d-inner{position:relative;width:100%;height:260px;transform-style:preserve-3d;transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);border-radius:14px;}
+.card-3d.flipped .card-3d-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;top:0;left:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;}
+.card-front{background:var(--mid);border:1px solid rgba(192,80,106,0.2);}
+.card-back{transform:rotateY(180deg);background:#1a0524;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid rgba(192,80,106,0.3);}
+.card-back-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--cream);text-align:center;line-height:1.8;}
+.card-back-name{font-size:10px;letter-spacing:2px;color:var(--rose);margin-top:16px;text-transform:uppercase;}
+.card-photo{width:100%;height:190px;overflow:hidden;position:relative;}
+.card-photo img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease;}
+.card-3d:hover .card-photo img{transform:scale(1.05)}
+.card-photo .photo-placeholder{width:100%;height:100%;background:linear-gradient(135deg,var(--mid),#2a0d30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.ph-icon{font-size:2rem;opacity:0.4}
+.ph-text{font-size:10px;letter-spacing:2px;color:rgba(201,146,74,0.45);text-transform:uppercase;text-align:center;padding:0 12px;line-height:1.5;}
+.card-caption-area{padding:12px 14px 14px}
+.card-caption-date{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);opacity:0.7;}
+.card-caption-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--cream);margin-top:3px;}
+.card-hint{font-size:9px;color:rgba(245,221,208,0.3);margin-top:3px;text-align:right;font-style:italic;}
+
+/* TIMELINE */
+.timeline{position:relative;z-index:2;padding:1rem 1rem 2rem;max-width:740px;margin:0 auto;}
+.tl-spine{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(192,80,106,0.35) 5%,rgba(192,80,106,0.35) 95%,transparent);transform:translateX(-50%);}
+.tl-item{display:grid;grid-template-columns:1fr 44px 1fr;margin-bottom:3.5rem;opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.tl-item.vis{opacity:1;transform:translateY(0)}
+.tl-item:nth-child(odd) .tl-body{grid-column:1;text-align:right;padding-right:1.8rem}
+.tl-item:nth-child(odd) .tl-vis{grid-column:3;padding-left:1.8rem}
+.tl-item:nth-child(even) .tl-body{grid-column:3;text-align:left;padding-left:1.8rem}
+.tl-item:nth-child(even) .tl-vis{grid-column:1;grid-row:1;padding-right:1.8rem}
+.tl-node{grid-column:2;grid-row:1;display:flex;align-items:flex-start;justify-content:center;padding-top:12px}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--rose);border:2.5px solid var(--deep);box-shadow:0 0 0 4px rgba(192,80,106,0.25);}
+.tl-date{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;opacity:0.8;}
+.tl-h{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);margin-bottom:8px;line-height:1.3;}
+.tl-p{font-size:13px;color:rgba(245,221,208,0.6);line-height:1.75;}
+.mini-pol{background:#f5eadb;padding:7px 7px 30px;box-shadow:4px 6px 20px rgba(0,0,0,0.6);transform:rotate(var(--r,-2deg));transition:transform 0.4s,box-shadow 0.4s;display:inline-block;max-width:155px;cursor:default;}
+.mini-pol:hover{transform:rotate(0deg) scale(1.06) translateY(-4px);box-shadow:8px 12px 30px rgba(0,0,0,0.7);}
+.pol-img{width:100%;aspect-ratio:1;overflow:hidden;display:block;background:#e8d5c0;position:relative;}
+.pol-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.pol-img .photo-placeholder{width:100%;height:100%;min-height:130px;background:#e8d5c0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.pol-img .photo-placeholder .ph-icon{font-size:1.8rem;opacity:0.35}
+.pol-img .photo-placeholder .ph-text{font-size:9px;letter-spacing:1.5px;color:rgba(90,58,42,0.5);text-transform:uppercase;text-align:center;padding:0 8px;line-height:1.5;}
+.pol-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;color:#5a3a2a;text-align:center;padding-top:6px;display:block;}
+
+/* REASONS */
+.reasons{position:relative;z-index:2;padding:2rem 1.5rem 1rem;max-width:760px;margin:0 auto;}
+.reasons-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--cream);text-align:center;margin-bottom:0.3rem;}
+.reasons-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(201,146,74,0.7);text-align:center;margin-bottom:2rem;}
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.reason-card{background:rgba(255,255,255,0.03);border:1px solid rgba(192,80,106,0.15);border-radius:14px;padding:20px 18px;transition:transform 0.3s,border-color 0.3s,background 0.3s;}
+.reason-card:hover{transform:translateY(-5px) scale(1.02);border-color:rgba(192,80,106,0.45);background:rgba(192,80,106,0.07);}
+.reason-num{font-size:10px;letter-spacing:2px;color:var(--rose);margin-bottom:10px;opacity:0.8;}
+.reason-text{font-family:'Playfair Display',serif;font-style:italic;font-size:14.5px;color:var(--cream);line-height:1.6;}
+
+/* LOVE LETTER */
+.letter-wrap{position:relative;z-index:2;padding:2rem 1.5rem;max-width:600px;margin:0 auto;}
+.letter{background:rgba(255,255,255,0.03);border:1px solid rgba(192,80,106,0.2);border-radius:20px;padding:3rem 2.5rem;position:relative;overflow:hidden;}
+.letter::before{content:'"';font-family:'Playfair Display',serif;font-size:9rem;color:rgba(192,80,106,0.08);position:absolute;top:-15px;left:15px;line-height:1;pointer-events:none;}
+.letter-head{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--cream);margin-bottom:1.5rem;}
+.letter-body{font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:2;color:rgba(245,221,208,0.8);}
+.letter-body p{margin-bottom:1.2rem}
+.letter-sig{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose);margin-top:1.8rem;font-size:1.2rem;}
+
+/* ============================================
+   AI AGENT SECTION
+   ============================================ */
+.agent-section{
+  position:relative;z-index:2;
+  padding:2rem 1rem 2rem;
+  max-width:700px;margin:0 auto;
+}
+.agent-intro{text-align:center;margin-bottom:2rem;}
+.agent-intro h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--cream);margin-bottom:0.4rem;}
+.agent-intro p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(201,146,74,0.7);}
+
+.agent-box{
+  background:rgba(13,5,16,0.85);
+  border:1px solid rgba(192,80,106,0.25);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 40px rgba(0,0,0,0.5);
+}
+.agent-header{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 20px;
+  background:rgba(192,80,106,0.08);
+  border-bottom:1px solid rgba(192,80,106,0.15);
+}
+.agent-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+  box-shadow:0 0 16px rgba(192,80,106,0.4);
+  animation:avatarPulse 3s ease-in-out infinite;
+}
+@keyframes avatarPulse{0%,100%{box-shadow:0 0 16px rgba(192,80,106,0.4)}50%{box-shadow:0 0 28px rgba(192,80,106,0.7)}}
+.agent-info{}
+.agent-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--cream);}
+.agent-status{font-size:10px;letter-spacing:1.5px;color:#4ade80;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+.agent-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* Chat messages */
+.chat-messages{
+  height:380px;overflow-y:auto;
+  padding:20px 18px;
+  display:flex;flex-direction:column;gap:14px;
+  scroll-behavior:smooth;
+}
+.chat-messages::-webkit-scrollbar{width:4px;}
+.chat-messages::-webkit-scrollbar-track{background:transparent}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(192,80,106,0.3);border-radius:2px;}
+
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:88%;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+
+.msg-avatar{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.msg-avatar.user-av{background:linear-gradient(135deg,#3a1a4a,#5a2a6a);}
+
+.msg-bubble{
+  padding:11px 15px;border-radius:16px;
+  font-size:13.5px;line-height:1.65;
+  max-width:100%;
+}
+.msg.ai .msg-bubble{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(192,80,106,0.18);
+  color:var(--text);
+  border-bottom-left-radius:4px;
+}
+.msg.user .msg-bubble{
+  background:linear-gradient(135deg,rgba(192,80,106,0.35),rgba(192,80,106,0.2));
+  border:1px solid rgba(192,80,106,0.3);
+  color:var(--cream);
+  border-bottom-right-radius:4px;
+}
+.msg-time{font-size:9px;color:rgba(245,221,208,0.3);margin-top:4px;text-align:right;}
+.msg.ai .msg-time{text-align:left;}
+
+/* Photo message inside chat */
+.msg-photo{
+  margin-top:8px;border-radius:10px;overflow:hidden;
+  border:1px solid rgba(192,80,106,0.2);max-width:220px;
+}
+.msg-photo img{width:100%;display:block;object-fit:cover;}
+.msg-photo .photo-placeholder{
+  width:220px;height:140px;background:rgba(255,255,255,0.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.msg-photo .photo-placeholder span{font-size:9px;letter-spacing:1.5px;color:rgba(201,146,74,0.4);text-transform:uppercase;text-align:center;padding:0 10px;}
+
+/* Typing indicator */
+.typing-indicator{display:none;align-items:center;gap:5px;padding:11px 15px;background:rgba(255,255,255,0.06);border:1px solid rgba(192,80,106,0.18);border-radius:16px;border-bottom-left-radius:4px;width:fit-content;}
+.typing-indicator.show{display:flex;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:rgba(192,80,106,0.6);animation:typeBounce 1.2s ease-in-out infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typeBounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+
+/* Suggested questions */
+.suggestions{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:12px 18px;
+  border-top:1px solid rgba(192,80,106,0.1);
+  background:rgba(0,0,0,0.2);
+}
+.suggestion-pill{
+  background:rgba(192,80,106,0.08);
+  border:1px solid rgba(192,80,106,0.25);
+  border-radius:999px;padding:6px 14px;
+  font-size:11px;color:rgba(245,221,208,0.7);
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+  font-family:'Lato',sans-serif;
+}
+.suggestion-pill:hover{background:rgba(192,80,106,0.2);color:var(--cream);border-color:var(--rose);}
+
+/* Input bar */
+.chat-input-row{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px;
+  border-top:1px solid rgba(192,80,106,0.15);
+  background:rgba(0,0,0,0.3);
+}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(192,80,106,0.2);
+  border-radius:999px;padding:10px 18px;
+  color:var(--cream);font-size:13px;
+  font-family:'Lato',sans-serif;outline:none;
+  transition:border-color 0.2s;
+}
+.chat-input::placeholder{color:rgba(245,221,208,0.3);}
+.chat-input:focus{border-color:rgba(192,80,106,0.5);}
+.chat-send{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  border:none;cursor:pointer;color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;transition:transform 0.2s,box-shadow 0.2s;
+}
+.chat-send:hover{transform:scale(1.1);box-shadow:0 4px 16px rgba(192,80,106,0.5);}
+.chat-send:active{transform:scale(0.95);}
+
+/* ⚠️ API KEY NOTICE */
+.api-notice{
+  margin:12px 18px;padding:10px 14px;
+  background:rgba(201,146,74,0.08);
+  border:1px solid rgba(201,146,74,0.25);
+  border-radius:10px;font-size:11px;
+  color:rgba(201,146,74,0.7);line-height:1.6;
+  text-align:center;
+}
+.api-notice code{
+  background:rgba(201,146,74,0.15);
+  padding:1px 6px;border-radius:4px;
+  font-family:monospace;font-size:10px;color:var(--gold);
+}
+
+/* CLOSING */
+.closing{position:relative;z-index:2;text-align:center;padding:2rem 2rem 5rem;}
+.closing-q{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2rem;color:var(--cream);max-width:440px;margin:0 auto 1rem;line-height:1.85;}
+.closing-by{font-size:10px;letter-spacing:2px;color:rgba(201,146,74,0.45);text-transform:uppercase;}
+
+/* MOBILE */
+@media(max-width:600px){
+  .tl-spine{left:20px}
+  .tl-item{grid-template-columns:28px 1fr}
+  .tl-item:nth-child(odd) .tl-body,.tl-item:nth-child(even) .tl-body{grid-column:2;text-align:left;padding:0 0 0 1rem}
+  .tl-item:nth-child(odd) .tl-vis,.tl-item:nth-child(even) .tl-vis{grid-column:2;grid-row:auto;padding:1rem 0 0 1rem}
+  .tl-node{grid-column:1}
+  .cards-3d{gap:14px}
+  .card-3d{width:155px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <p class="hero-tag">A love story in full colour</p>
+  <h1 class="hero-title">Our <em>Story</em></h1>
+  <p class="hero-sub">Every heartbeat. Every memory. Every reason.</p>
+  <div class="hero-photo-wrap">
+    <!-- REPLACE: src="your-photo.jpg" -->
+    <img src="falwer.jpeg" alt="Us together"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="photo-placeholder" style="display:none">
+      <span class="ph-icon">📷</span>
+      <span>Your photo here<br><small>src="your-photo.jpg"</small></span>
+    </div>
+  </div>
+  <button class="music-pill" id="mbtn" onclick="toggleMusic()">
+    <span class="music-dot" id="mdot"></span>
+    <span id="mlbl">Play our song</span>
+  </button>
+  <!-- REPLACE: src="your-song.mp3" -->
+  <audio id="aud" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    <source src="https://upload.wikimedia.org/wikipedia/commons/2/21/Canon_in_D_Major.ogg" type="audio/ogg">
+  </audio>
+  <p class="scroll-hint">↓ scroll through our story ↓</p>
+</section>
+
+<div class="dvd"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===== 3D FLIP CARDS ===== -->
+<div class="cards-wrap">
+  <p class="section-label">Our memories — click each card</p>
+  <div class="cards-3d">
+
+    <div class="card-3d" id="c0" onclick="flipCard('c0')">
+      <div class="card-3d-inner">
+        <div class="card-face card-front">
+          <div class="card-photo">
+            <img src="a.jpeg" alt="The first glance" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none"><span class="ph-icon">✨</span><span class="ph-text">Photo 1 — First glance</span></div>
+          </div>
+          <div class="card-caption-area">
+            <div class="card-caption-date">Day one</div>
+            <div class="card-caption-name">The first glance</div>
+            <div class="card-hint">click to reveal ↩</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-back-quote">"I saw you across the room and quietly decided I never wanted to look away."</div>
+          <div class="card-back-name">Us, always</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d" id="c1" onclick="flipCard('c1')">
+      <div class="card-3d-inner">
+        <div class="card-face card-front">
+          <div class="card-photo">
+            <img src="coffe.jpeg" alt="First date" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none"><span class="ph-icon">☕</span><span class="ph-text">Photo 2 — First date</span></div>
+          </div>
+          <div class="card-caption-area">
+            <div class="card-caption-date">First date</div>
+            <div class="card-caption-name">Coffee forever</div>
+            <div class="card-hint">click to reveal ↩</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-back-quote">"We talked until the café closed around us. Four hours felt like four minutes."</div>
+          <div class="card-back-name">Still talking</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d" id="c2" onclick="flipCard('c2')">
+      <div class="card-3d-inner">
+        <div class="card-face card-front">
+          <div class="card-photo">
+            <img src="birthday.jpeg" alt="Our adventure" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="photo-placeholder" style="display:none"><span class="ph-icon">🌍</span><span class="ph-text">Photo 3 — Adventure</span></div>
+          </div>
+          <div class="card-caption-area">
+            <div class="card-caption-date">Our adventure</div>
+            <div class="card-caption-name">Getting lost together</div>
+            <div class="card-hint">click to reveal ↩</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-back-quote">"Every wrong turn led somewhere beautiful — like you did."</div>
+          <div class="card-back-name">Always exploring</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="dvd" style="margin-top:2rem"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===== TIMELINE ===== -->
+<div class="timeline">
+  <div class="tl-spine"></div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-body">
+      <div class="tl-date">The beginning</div>
+      <div class="tl-h">When everything changed</div>
+      <div class="tl-p">A crowded room, a single glance — and the universe quietly rearranged itself. You walked in and I forgot every word I ever knew.</div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:-3deg">
+        <div class="pol-img">
+          <img src="d.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 1</span></div>
+        </div>
+        <span class="pol-cap">The moment ✨</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:2.5deg">
+        <div class="pol-img">
+          <img src="falwer.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 2</span></div>
+        </div>
+        <span class="pol-cap">First coffee ☕</span>
+      </div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <div class="tl-date">First date</div>
+      <div class="tl-h">Coffee that became our whole world</div>
+      <div class="tl-p">Shaky hands, nervous laughs, and the realisation halfway through that I was already falling for you.</div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-body">
+      <div class="tl-date">The trip</div>
+      <div class="tl-h">Getting happily lost</div>
+      <div class="tl-p">Cobblestone streets, stolen bites of gelato, taking five wrong turns — and not minding at all because you were beside me.</div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:-1.5deg">
+        <div class="pol-img">
+          <img src="meet2.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 3</span></div>
+        </div>
+        <span class="pol-cap">Our adventure 🌍</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:3deg">
+        <div class="pol-img">
+          <img src="room.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 4</span></div>
+        </div>
+        <span class="pol-cap">Your birthday 🎂</span>
+      </div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <div class="tl-date">Your special day</div>
+      <div class="tl-h">The birthday I'll never forget</div>
+      <div class="tl-p">Watching your face light up — all the planning, all the little details — became my favourite thing I have ever done.</div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-body">
+      <div class="tl-date">Quiet evenings</div>
+      <div class="tl-h">Our favourite kind of night</div>
+      <div class="tl-p">No grand occasion needed. Just you, me, soft music, and laughing at nothing. These are the nights I hold closest.</div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:-4deg">
+        <div class="pol-img">
+          <img src="meet.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 5</span></div>
+        </div>
+        <span class="pol-cap">Just us 🌙</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-tl>
+    <div class="tl-vis">
+      <div class="mini-pol" style="--r:1deg">
+        <div class="pol-img">
+          <img src="fev.jpeg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="photo-placeholder" style="display:none"><span class="ph-icon">📷</span><span class="ph-text">Milestone 6</span></div>
+        </div>
+        <span class="pol-cap">Forever 🌅</span>
+      </div>
+    </div>
+    <div class="tl-node"><div class="tl-dot"></div></div>
+    <div class="tl-body">
+      <div class="tl-date">Always & forever</div>
+      <div class="tl-h">Every page still to write</div>
+      <div class="tl-p">This scrapbook has no last page. Every sunrise with you is a story I never want to finish — and I wouldn't want it any other way.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="dvd"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===== REASONS ===== -->
+<section class="reasons">
+  <h2 class="reasons-title">Reasons I love you</h2>
+  <p class="reasons-sub">Just a few of the thousand things...</p>
+  <div class="reasons-grid">
+    <div class="reason-card"><div class="reason-num">01</div><div class="reason-text">The way your eyes light up when you talk about things you love</div></div>
+    <div class="reason-card"><div class="reason-num">02</div><div class="reason-text">How you make every ordinary moment feel like an adventure</div></div>
+    <div class="reason-card"><div class="reason-num">03</div><div class="reason-text">Your laugh — the real one, the one you can't stop</div></div>
+    <div class="reason-card"><div class="reason-num">04</div><div class="reason-text">The way you make everyone around you feel seen and loved</div></div>
+    <div class="reason-card"><div class="reason-num">05</div><div class="reason-text">How brave you are, even when you think you aren't</div></div>
+    <div class="reason-card"><div class="reason-num">06</div><div class="reason-text">That you chose me — every single day, you still choose me</div></div>
+  </div>
+</section>
+
+<div class="dvd" style="margin-top:2rem"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===== LOVE LETTER ===== -->
+<div class="letter-wrap">
+  <div class="letter">
+    <div class="letter-head">My dearest,</div>
+    <div class="letter-body">
+      <p>I made this little corner of the internet just for you — because you deserve to know how carefully I hold every memory we have made together.</p>
+      <p>You are not just someone I love. You are the reason quiet Sunday mornings feel sacred. You are the reason I notice sunsets. You are the reason coming home feels like the best part of any day.</p>
+      <p>I don't know what I did to deserve every laugh, every look, every moment of your company — but whatever it was, I promise to keep doing it for as long as you'll have me.</p>
+      <p>This story isn't close to finished. I want a thousand more pages with you.</p>
+    </div>
+    <div class="letter-sig">— Yours, always ♥</div>
+  </div>
+</div>
+
+<div class="dvd" style="margin-top:1.5rem"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===================================================
+     AI AGENT — "LUNA" — Talks about your love story
+     =================================================== -->
+<section class="agent-section">
+  <div class="agent-intro">
+    <h2>Meet Luna 💫</h2>
+    <p>She knows your whole love story — ask her anything about how you two met</p>
+  </div>
+
+  <div class="agent-box">
+
+    <div class="agent-header">
+      <div class="agent-avatar">💫</div>
+      <div class="agent-info">
+        <div class="agent-name">Luna — Your Story Keeper</div>
+        <div class="agent-status">online & ready to chat</div>
+      </div>
+    </div>
+
+    <!-- API KEY NOTICE — remove this block after you add your key -->
+    <div class="api-notice" id="apiNotice">
+      ⚙️ To activate Luna, open this file in a text editor and replace <code>YOUR_API_KEY_HERE</code>
+      with your Anthropic API key from <strong>console.anthropic.com</strong>.
+      Also fill in your love story details in the <code>STORY_CONTEXT</code> section below.
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Opening message from Luna -->
+      <div class="msg ai">
+        <div class="msg-avatar">💫</div>
+        <div>
+          <div class="msg-bubble">
+            Hi! I'm Luna 🌸 I know everything about your beautiful love story — how you met, your first date, every special moment. What would you like to know?
+          </div>
+          <div class="msg-time">just now</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div style="padding:0 18px 8px;display:flex;gap:10px;align-items:flex-end;">
+      <div class="msg-avatar" style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c0506a,#c9924a);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">💫</div>
+      <div class="typing-indicator" id="typingIndicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+
+    <!-- Suggested questions -->
+    <div class="suggestions">
+      <button class="suggestion-pill" onclick="sendSuggestion(this)">How did we first meet? 💭</button>
+      <button class="suggestion-pill" onclick="sendSuggestion(this)">Tell me about our first date ☕</button>
+      <button class="suggestion-pill" onclick="sendSuggestion(this)">What makes our love special? 💕</button>
+      <button class="suggestion-pill" onclick="sendSuggestion(this)">Show me a memory with a photo 📸</button>
+      <button class="suggestion-pill" onclick="sendSuggestion(this)">What does he love most about me? 🌹</button>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask Luna about your story..." 
+             onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+
+  </div>
+</section>
+
+<div class="dvd" style="margin-top:1.5rem"><div class="dvd-l"></div><span class="dvd-heart">♥</span><div class="dvd-l"></div></div>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing">
+  <p class="closing-q">"Whatever our souls are made of, yours and mine are the same."</p>
+  <p class="closing-by">— Emily Brontë</p>
+</div>
+
+<script>
+/* =======================================================
+   ❤️  PERSONALISE THIS SECTION — fill in your story!
+   ======================================================= */
+
+const API_KEY = "YOUR_API_KEY_HERE"; // Get from console.anthropic.com
+
+// ✏️  EDIT THIS with your real story details:
+const STORY_CONTEXT = `
+You are Luna, a warm, romantic AI who knows this couple's love story in detail.
+You speak in a sweet, loving, poetic tone. Keep answers to 2-4 sentences unless asked for more.
+When the user asks about a photo, describe it warmly and mention the PHOTO tag like [PHOTO:meeting].
+
+Here is the full love story you know:
+
+HOW THEY MET:
+[MENE MERI BUBU KO PEHLI BAAR MERI 7TH CLASS ME DEKHA THA OR ME ES BAAT PE UNSE IMPRESS HO GAYA THA Q KI UNE HINDI LIKHNA AATI THI. US BAAR MENE USSE PEHLI BAAR DEKHA FIR MERI MOSI KI BETI KI SAGAI ME MILI THI US 2 BAAR DEKHA THA FIR HM EK BAAR GHR PE BHI MILE THE PR US TIME HM ITNI BAAT NHI KR PAYE THE BUS FIR HM MILE THE 19 APRIL 2022 KO SHAM KO JAB DIDI KI SAHADI THI FIR HM NE BHOT BAATE KI HOTSPOT BHI LIYA FIR INSTA ID BHI THEN BAATE BAATE SAATH REHNA SHADI ME HOSTING KRNA RO KHANA PINA SATH ME SAB KUCH FIR DAR DAR KE NO. LENA FIR 8 DINO TK BAAT KRNA FIR EK RAAT UNE PROPOSAL KIYA OR TAB SE AAJ TK VO MERI HAI SIRF MERI I LOVE YOU BUBU JI.]
+
+
+FIRST DATE:
+[29 APRIL 2022, 2:40 AM, KO MENE "I LOVE YOU" BOLA OR FIR AAP MERI HOGYI. APNI FIRST MEET THI. 3 SEP 2022, 8.40PM KE SAS PASS MILE THE AAPKE GHR PE. OR VO PEHLA HUG JO APN NE SIDI ME KIYA THA YAP MAJA AAGYA JANA US ME TO OR VO PEHLI KISS BHI.]
+
+SPECIAL MOMENTS:
+[FIRST DAY S*X ME. SAB SE BADHIYA BATA KYA THI PATA HAI VO ITNI MEHNAT KRNE KE BAAD BHI NHI JAA RAHA THA. YE TO HI PEHLI BAAT AB DUSRI BAAT JAB ME APN 3 4 YA MEET ME JO MUM MUM KE SATH KHELI ME AAYYEEEE HAYEEE "I LOVE YOU BUBU".]
+
+HER NAME: [✏️ BUBU]
+HIS NAME: [✏️ HAPPY]
+
+THINGS HE LOVES ABOUT HER:
+[SAB KUCH USKA HASNA USKA MUJHE BAAT BAAT PE DHAMKANA OR METO USKI SAARI BAAT MANTA HU OR NA MANANE KA TO SAVAL HI NI UTHTA ]
+
+INSIDE JOKES / SPECIAL THINGS:
+[PEHLE DIN ME NI GHUSA PAI]
+
+When someone asks to "show a photo" or mentions photos, respond with a description 
+and include the tag [PHOTO:meetingday] or [PHOTO:firstdate] or [PHOTO:adventure] 
+or [PHOTO:birthday] or [PHOTO:together] so the app can show the right image.
+`;
+
+// ✏️  Map photo tags to your actual image files:
+const PHOTO_MAP = {
+  "meetingday":  "1.jpeg",
+  "firstdate":   "coffe.jpeg",
+  "adventure":   "birthday.jpeg",
+  "birthday":    "room.jpeg",
+  "together":    "meet.jpeg",
+  "meeting":     "meet2.jpeg",
+  "firstglance": "a.jpeg",
+}
+
+/* =======================================================
+   AI CHAT ENGINE — no need to edit below this line
+   ======================================================= */
+
+const chatHistory = [];
+let isThinking = false;
+
+function getTime(){
+  const n=new Date();
+  return n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');
+}
+
+function appendMsg(role, text, photoKey){
+  const box = document.getElementById('chatMessages');
+  const isAI = role === 'ai';
+
+  // Parse [PHOTO:key] tags out of text
+  let cleanText = text;
+  let detectedPhoto = photoKey || null;
+  const photoMatch = text.match(/\[PHOTO:([^\]]+)\]/i);
+  if(photoMatch){
+    detectedPhoto = photoMatch[1].toLowerCase();
+    cleanText = text.replace(photoMatch[0], '').trim();
+  }
+
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'msg ' + (isAI ? 'ai' : 'user');
+
+  let photoHTML = '';
+  if(detectedPhoto && PHOTO_MAP[detectedPhoto]){
+    photoHTML = `
+      <div class="msg-photo">
+        <img src="${PHOTO_MAP[detectedPhoto]}" alt="Memory photo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="photo-placeholder" style="display:none">
+          <span>📷</span>
+          <span>${detectedPhoto} photo<br><small>Add: ${PHOTO_MAP[detectedPhoto]}</small></span>
+        </div>
+      </div>`;
+  }
+
+  msgDiv.innerHTML = isAI
+    ? `<div class="msg-avatar">💫</div>
+       <div>
+         <div class="msg-bubble">${cleanText}${photoHTML}</div>
+         <div class="msg-time">${getTime()}</div>
+       </div>`
+    : `<div class="msg-avatar user-av">🌸</div>
+       <div>
+         <div class="msg-bubble">${cleanText}</div>
+         <div class="msg-time">${getTime()}</div>
+       </div>`;
+
+  box.appendChild(msgDiv);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setTyping(on){
+  document.getElementById('typingIndicator').classList.toggle('show', on);
+  const box = document.getElementById('chatMessages');
+  box.scrollTop = box.scrollHeight;
+}
+
+async function callAI(userMessage){
+  // If no API key, use offline fallback responses
+  if(API_KEY === "YOUR_API_KEY_HERE"){
+    return getOfflineResponse(userMessage);
+  }
+
+  // Add to history
+  chatHistory.push({role:"user", content: userMessage});
+
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-api-key": API_KEY,
+      "anthropic-version":"2023-06-01",
+      "anthropic-dangerous-direct-browser-access":"true"
+    },
+    body: JSON.stringify({
+      model:"claude-sonnet-4-6",
+      max_tokens:300,
+      system: STORY_CONTEXT,
+      messages: chatHistory
+    })
+  });
+
+  const data = await response.json();
+
+  if(data.error){
+    return "Oh, something went wrong with my connection 💔 Please check your API key.";
+  }
+
+  const reply = data.content[0].text;
+  chatHistory.push({role:"assistant", content: reply});
+  return reply;
+}
+
+// Offline fallback — sweet pre-written responses for when no API key
+function getOfflineResponse(msg){
+  const m = msg.toLowerCase();
+  if(m.includes('meet') || m.includes('first') && m.includes('see')){
+    return "The story of how you two met is my favourite 🌸 It was written in the stars — a room full of people, and yet you found each other. [PHOTO:meetingday]";
+  }
+  if(m.includes('first date') || m.includes('coffee') || m.includes('café')){
+    return "Your first date was something out of a film 🎬 You talked for so long the world outside disappeared. [PHOTO:firstdate]";
+  }
+  if(m.includes('love') && m.includes('about me') || m.includes('love most')){
+    return "Where do I even begin? 💕 He loves your laugh, the way you light up talking about things you care about, and how you make everyone around you feel warm and seen.";
+  }
+  if(m.includes('photo') || m.includes('picture') || m.includes('memory')){
+    return "Oh, let me show you one of my favourite memories... 📸 [PHOTO:together]";
+  }
+  if(m.includes('special') || m.includes('different')){
+    return "What makes your love special is how natural it feels 💫 It's in the quiet moments — the inside jokes, the comfortable silences, the way you just *get* each other.";
+  }
+  if(m.includes('trip') || m.includes('travel') || m.includes('adventure')){
+    return "Your adventure together was magical ✈️ Getting lost, discovering new things — and realising the best part of any place is who you're with. [PHOTO:adventure]";
+  }
+  if(m.includes('birthday')){
+    return "The birthday celebration was so thoughtful 🎂 Every detail was planned with so much love. The look on her face said everything. [PHOTO:birthday]";
+  }
+  return "Every moment of your story is beautiful 🌹 You two have something truly rare — a love that grows deeper with every chapter. Keep writing it together.";
+}
+
+async function sendMessage(){
+  if(isThinking) return;
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  appendMsg('user', text);
+  isThinking = true;
+  setTyping(true);
+  try{
+    const reply = await callAI(text);
+    setTyping(false);
+    appendMsg('ai', reply);
+  }catch(e){
+    setTyping(false);
+    appendMsg('ai', "I lost my train of thought for a second 💫 Try asking me again?");
+  }
+  isThinking = false;
+}
+
+function sendSuggestion(btn){
+  document.getElementById('chatInput').value = btn.textContent.replace(/[☕💭💕📸🌹]/g,'').trim();
+  sendMessage();
+}
+
+/* ===== PARTICLE STARS ===== */
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+const stars=[];
+for(let i=0;i<150;i++){
+  stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.8+0.3,o:Math.random(),do:Math.random()*0.012+0.004,c:Math.random()<0.25?'#c9924a':'#fdf0e6'});
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{s.o+=s.do;if(s.o>1||s.o<0)s.do*=-1;ctx.globalAlpha=s.o*0.7;ctx.fillStyle=s.c;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ===== FLOATING PETALS ===== */
+['✿','❀','✾','❁'].forEach((sym,i)=>{
+  for(let j=0;j<5;j++){
+    const p=document.createElement('div');p.className='petal';p.textContent=sym;
+    p.style.cssText=`--l:${Math.random()*96}%;--dur:${(Math.random()*9+7).toFixed(1)}s;--del:${(Math.random()*14).toFixed(1)}s`;
+    document.body.appendChild(p);
+  }
+});
+
+/* ===== 3D CARD TILT ===== */
+document.querySelectorAll('.card-3d').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    if(card.classList.contains('flipped'))return;
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`rotateY(${x*20}deg) rotateX(${-y*14}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='rotateY(0deg) rotateX(0deg)';});
+});
+function flipCard(id){const c=document.getElementById(id);c.classList.toggle('flipped');c.style.transform='rotateY(0deg) rotateX(0deg)';}
+
+/* ===== SCROLL REVEAL ===== */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.12});
+document.querySelectorAll('[data-tl]').forEach(el=>io.observe(el));
+
+/* ===== MUSIC ===== */
+let playing=false;
+function toggleMusic(){
+  const a=document.getElementById('aud'),dot=document.getElementById('mdot'),lbl=document.getElementById('mlbl');
+  if(!playing){a.volume=0.22;a.play().then(()=>{playing=true;dot.classList.add('playing-dot');lbl.textContent='Now playing ♫';}).catch(()=>{lbl.textContent='Tap again to play ♪';});}
+  else{a.pause();playing=false;dot.classList.remove('playing-dot');lbl.textContent='Play our song';}
+}
+</script>
+</body>
+</html>
